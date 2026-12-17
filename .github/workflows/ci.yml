@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: Format
+        run: cargo fmt --check
+      - name: Clippy
+        run: cargo clippy --all-targets --all-features --offline -- -D warnings
+      - name: Test
+        run: cargo test --offline
+      - name: Check deterministic example
+        shell: pwsh
+        run: |
+          $actual = cargo run --quiet --offline --example walkthrough | Out-String
+          $expected = Get-Content examples/recorded-output.json -Raw
+          $normalize = { param($text) $text.Trim().Replace("`r`n", "`n") }
+          if ((& $normalize $actual) -cne (& $normalize $expected)) { throw "walkthrough output differs from fixture" }

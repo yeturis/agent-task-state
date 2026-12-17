@@ -1,0 +1,27 @@
+{
+  "name": "agent-task-state",
+  "version": "0.1.0",
+  "displayName": "Agent task state",
+  "description": "Bounded task-local working memory and explicit task switching for agents.",
+  "license": "MIT",
+  "runtime": "binary",
+  "binary": "agent-task-state",
+  "commands": [
+    "show",
+    "guide",
+    "doctor",
+    "example",
+    "inspect",
+    "activate",
+    "suspend",
+    "resume",
+    "supersede",
+    "close",
+    "add",
+    "remove",
+    "admit-replay",
+    "events"
+  ],
+  "entrypoint": "agent-task-state",
+  "network": false
+}

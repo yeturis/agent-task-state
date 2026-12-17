@@ -1,0 +1,78 @@
+{
+  "baseline_comparison": {
+    "agent_task_state": {
+      "constraints_recovered": 1,
+      "false_inhibition": 0,
+      "simulated_token_proxy": 18,
+      "stored_bytes": 73
+    },
+    "cost_measure": "serialized value bytes and token proxy",
+    "metric_label": "synthetic and deterministic; not evidence of live model quality",
+    "naive_transcript_truncation": {
+      "constraints_recovered": 0,
+      "false_inhibition": 1,
+      "simulated_token_proxy": 155,
+      "stored_bytes": 620
+    },
+    "quality_measure": "constraints recovered and stale action blocked"
+  },
+  "case": "offline task switching and constraint recovery",
+  "evidence_type": "synthetic fixture; not live model evidence",
+  "receipts": [
+    {
+      "admitted": true,
+      "evicted": [],
+      "explanation": "task activated; any prior active task was suspended",
+      "revision": 1,
+      "task_id": "alpha"
+    },
+    {
+      "admitted": true,
+      "evicted": [],
+      "explanation": "active_constraint entry admitted; 0 lower-priority entries evicted",
+      "revision": 2,
+      "task_id": "alpha"
+    },
+    {
+      "admitted": true,
+      "evicted": [],
+      "explanation": "verified_result entry admitted; 0 lower-priority entries evicted",
+      "revision": 3,
+      "task_id": "alpha"
+    },
+    {
+      "admitted": true,
+      "evicted": [],
+      "explanation": "task activated; any prior active task was suspended",
+      "revision": 4,
+      "task_id": "beta"
+    },
+    {
+      "admitted": true,
+      "evicted": [],
+      "explanation": "task suspended: host switches focus",
+      "revision": 5,
+      "task_id": "beta"
+    },
+    {
+      "admitted": true,
+      "evicted": [],
+      "explanation": "suspended task resumed and selected as active",
+      "revision": 6,
+      "task_id": "alpha"
+    }
+  ],
+  "recovered_constraint": true,
+  "replay": {
+    "admitted": true,
+    "drift": [],
+    "expected_contract_revision": "contract-v1",
+    "expected_revision": 6,
+    "explanation": "pinned replay admitted; this runtime does not execute or arbitrate it",
+    "task_id": "alpha"
+  },
+  "stale_action": {
+    "admitted": false,
+    "failure": "task is not Active; mutation denied"
+  }
+}

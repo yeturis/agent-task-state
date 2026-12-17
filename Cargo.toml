@@ -1,0 +1,20 @@
+[package]
+name = "agent-task-state"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+license = "MIT"
+description = "A bounded, task-local working-memory runtime for agents"
+repository = "https://github.com/yeturis/agent-task-state"
+readme = "README.md"
+
+[dependencies]
+serde = { version = "=1.0.228", features = ["derive"] }
+serde_json = "=1.0.150"
+
+[dev-dependencies]
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
